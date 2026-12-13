@@ -1,0 +1,26 @@
+# Core API Framework
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+
+# Environment & Configuration
+python-dotenv
+
+# LangChain & LangGraph Ecosystem
+langgraph
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-openai
+
+# Search Tools
+duckduckgo-search
+
+# Development & Testing
+pytest
+httpx
+
+# Monitoring (Optional)
+langsmith

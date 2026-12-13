@@ -1,0 +1,59 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# 웹 검색 MCP 개발 계획
+
+## 구현 항목
+- 기존 LangChain DuckDuckGo 검색 툴을 MCP 방식으로 대체
+- Naver Search MCP와 Exa Search MCP 통합
+- 멀티 MCP 클라이언트 구현으로 여러 검색 소스 지원
+- 환경 설정 기반 MCP 서버 URL 관리
+- 검색 결과 통합 및 최적화 로직
+- MCP 툴 선택 및 폴백 메커니즘
+
+## 기술 스택 및 라이브러리
+- **MCP 클라이언트**: MultiServerMCPClient
+- **MCP 서버**: Naver Search MCP, Exa Search MCP
+- **기존 프레임워크**: LangChain, LangGraph
+- **환경 관리**: python-dotenv, Pydantic Settings
+- **비동기 처리**: asyncio
+- **검색 통합**: 기존 search_products 함수 확장
+- **오류 처리**: 검색 실패 시 폴백 메커니즘
+
+## 개발 계획
+1. MCP 클라이언트 설정 및 초기화
+2. 환경 변수 및 MCP URL 설정
+3. 멀티 MCP 서버 연결 구현
+4. MCP 툴 래핑 및 인터페이스 통합
+5. 기존 에이전트에 MCP 검색 통합
+6. 검색 결과 통합 및 랭킹 로직
+7. 오류 처리 및 폴백 메커니즘
+8. 성능 최적화 및 캐싱
+9. 단위 테스트 및 통합 테스트
+10. API 엔드포인트 업데이트
+
+## 환경 설정
+
+### .env 파일 추가 항목
+```env
+# MCP 서버 URL 설정
+NAVER_SEARCH_MCP_URL=https://mcp.naver.com/search
+EXA_SEARCH_MCP_URL=https://mcp.exa.ai/mcp?exaApiKey=your-exa-api-key
+
+# API 키
+NAVER_CLIENT_ID=your-naver-client-id
+NAVER_CLIENT_SECRET=your-naver-client-secret
+EXA_API_KEY=your-exa-api-key
+
+# MCP 설정
+MCP_TIMEOUT=30
+MCP_MAX_RETRIES=3
+```
+
+## 참고 파일
+- [backend/app/agent.py](mdc:backend/app/agent.py) - 에이전트 구현
+- [backend/app/routers/chat.py](mdc:backend/app/routers/chat.py) - API 라우터
+- [backend/app/config.py](mdc:backend/app/config.py) - 환경 설정
+- [backend/requirements.txt](mdc:backend/requirements.txt) - 의존성 관리

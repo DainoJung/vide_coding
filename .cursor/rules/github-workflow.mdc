@@ -3,3 +3,112 @@ description:
 globs:
 alwaysApply: false
 ---
+# GitHub 워크플로우 관리 규칙
+
+## Pull Request 관리 규칙
+
+### PR 생성 규칙
+1. **브랜치 명명 규칙**
+   - `feature/기능명` - 새로운 기능 개발
+   - `bugfix/버그명` - 버그 수정
+   - `hotfix/수정명` - 긴급 수정
+   - `docs/문서명` - 문서 수정
+   - `refactor/리팩토링명` - 코드 리팩토링
+
+2. **PR 제목 규칙**
+   - `feat: 기능 추가`
+   - `fix: 버그 수정`
+   - `docs: 문서 수정`
+   - `style: 코드 스타일 수정`
+   - `refactor: 코드 리팩토링`
+   - `test: 테스트 코드 추가/수정`
+   - `chore: 기타 작업`
+
+3. **PR 설명 템플릿**
+   ```markdown
+   ## 변경사항
+   - 주요 변경사항을 간단히 설명
+
+   ## 테스트
+   - [ ] 단위 테스트 통과
+   - [ ] 통합 테스트 통과
+   - [ ] 수동 테스트 완료
+
+   ## 리뷰 포인트
+   - 검토해야 할 주요 사항들
+
+   ## 관련 이슈
+   - Closes #이슈번호
+   ```
+
+### PR 처리 프로세스
+1. 자동 라벨링 (GitHub Actions)
+2. 자동 리뷰어 할당
+3. 자동 테스트 실행
+4. 코드 리뷰 완료 후 승인
+5. 메인 브랜치 머지
+
+## 이슈 관리 규칙
+
+### 이슈 유형 라벨
+- `bug`: 버그 리포트
+- `enhancement`: 기능 개선
+- `feature`: 새로운 기능
+- `documentation`: 문서 관련
+- `question`: 질문
+- `help wanted`: 도움 요청
+- `good first issue`: 첫 기여자용
+
+### 이슈 우선순위 라벨
+- `priority: critical`: 긴급
+- `priority: high`: 높음
+- `priority: medium`: 보통
+- `priority: low`: 낮음
+
+### 이슈 상태 라벨
+- `status: todo`: 대기 중
+- `status: in-progress`: 진행 중
+- `status: review`: 리뷰 중
+- `status: done`: 완료
+
+### 이슈 템플릿
+```markdown
+## 설명
+이슈에 대한 명확한 설명
+
+## 재현 방법 (버그인 경우)
+1. 단계 1
+2. 단계 2
+3. 단계 3
+
+## 예상 결과
+예상되는 동작
+
+## 실제 결과
+실제 발생한 동작
+
+## 환경
+- OS: [예: macOS 14.3.0]
+- Python: [예: 3.9.0]
+- 기타 관련 정보
+
+## 추가 정보
+스크린샷, 로그 등
+```
+
+## 자동화 규칙
+
+### GitHub Actions 트리거
+- **PR 이벤트**: opened, synchronize, reopened
+- **Push 이벤트**: main, develop 브랜치
+- **이슈 이벤트**: opened, labeled, assigned
+
+### 자동 할당 규칙
+- PR 작성자를 기본 담당자로 설정
+- 코드 소유자(CODEOWNERS)가 있으면 자동 리뷰 요청
+- 이슈는 프로젝트 관리자에게 자동 할당
+
+### 자동 라벨링 규칙
+- 파일 경로 기반 라벨링
+- 커밋 메시지 기반 라벨링
+- PR 크기 기반 라벨링
